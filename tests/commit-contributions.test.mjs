@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { completeCommitRows } from '../scripts/commit-contributions.mjs';
+import { completeCommitRows, reconcileCommitWindow } from '../scripts/commit-contributions.mjs';
 
 const row = (nameWithOwner, totalCount) => ({
   repository: { nameWithOwner },
@@ -55,4 +55,34 @@ test('rejects split results that do not reconcile with the original total', asyn
   await assert.rejects(completeCommitRows(window(4, row('owner/a', 1)), { from, to }, async range => (
     range.from === from ? window(1, row('owner/a', 1)) : window(2, row('owner/b', 2))
   )), /expected 4 commits, received 3/);
+});
+
+test('rereads the full window once if totals change during the split', async () => {
+  let refetches = 0;
+  const original = { ...window(4, row('owner/a', 1)), contributionCalendar: 'old' };
+  const newer = { ...window(5, row('owner/a', 3)), contributionCalendar: 'new' };
+  const result = await reconcileCommitWindow(original, { from, to }, {
+    fetchCommitWindow: async range => (
+      range.from === from ? window(3, row('owner/a', 3)) : window(2, row('owner/b', 2))
+    ),
+    refetchWindow: async () => {
+      refetches += 1;
+      return newer;
+    },
+  });
+  assert.equal(refetches, 1);
+  assert.deepEqual(result, { ...newer, commitContributionsByRepository: [row('owner/a', 3), row('owner/b', 2)] });
+});
+
+test('rejects a mismatch that persists after one reread', async () => {
+  let refetches = 0;
+  const original = window(4, row('owner/a', 1));
+  await assert.rejects(reconcileCommitWindow(original, { from, to }, {
+    fetchCommitWindow: async () => window(1, row('owner/a', 1)),
+    refetchWindow: async () => {
+      refetches += 1;
+      return original;
+    },
+  }), /expected 4 commits, received 2/);
+  assert.equal(refetches, 1);
 });

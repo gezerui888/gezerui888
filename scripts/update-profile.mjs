@@ -2,7 +2,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { collect } from '../.renderer/src/collect.ts';
 import { createClient } from '../.renderer/src/github.ts';
 import { renderAll } from '../.renderer/src/render/index.ts';
-import { completeCommitRows } from './commit-contributions.mjs';
+import { reconcileCommitWindow } from './commit-contributions.mjs';
 import { buildModel, configuration } from './profile-model.mjs';
 
 const COMMIT_QUERY = `
@@ -45,12 +45,15 @@ async function update() {
     }
     const window = data.user?.contributionsCollection;
     if (window) {
-      const rows = await completeCommitRows(window, variables, async range => {
-        const split = await query(COMMIT_QUERY, { login: variables.login, ...range });
-        return split.user.contributionsCollection;
+      const completeWindow = await reconcileCommitWindow(window, variables, {
+        fetchCommitWindow: async range => {
+          const split = await query(COMMIT_QUERY, { login: variables.login, ...range });
+          return split.user.contributionsCollection;
+        },
+        refetchWindow: async () => (await query(source, variables)).user.contributionsCollection,
       });
-      window.commitContributionsByRepository = rows;
-      if (rows.some(row => row.repository?.languages.pageInfo.hasNextPage)) {
+      data.user.contributionsCollection = completeWindow;
+      if (completeWindow.commitContributionsByRepository.some(row => row.repository?.languages.pageInfo.hasNextPage)) {
         throw new Error('A repository language query is incomplete. Published cards were not changed.');
       }
     }
