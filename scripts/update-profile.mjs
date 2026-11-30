@@ -34,7 +34,16 @@ async function update() {
   }
 
   const client = createClient(process.env.PROFILE_TOKEN);
-  const query = client.query;
+  const request = client.query;
+  const query = async (source, variables) => {
+    try {
+      return await request(source, variables);
+    } catch (error) {
+      if (!(error instanceof SyntaxError) || error.message !== 'Unexpected end of JSON input') throw error;
+    }
+    console.warn('GitHub returned incomplete JSON. Retrying the query once.');
+    return request(source, variables);
+  };
   client.query = async (source, variables) => {
     // Fetch every language, rather than the renderer's default first twenty.
     source = source.replace('languages(first: 20,', 'languages(first: 100,');
