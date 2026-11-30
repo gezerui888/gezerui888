@@ -2,7 +2,27 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { collect } from '../.renderer/src/collect.ts';
 import { createClient } from '../.renderer/src/github.ts';
 import { renderAll } from '../.renderer/src/render/index.ts';
+import { completeCommitRows } from './commit-contributions.mjs';
 import { buildModel, configuration } from './profile-model.mjs';
+
+const COMMIT_QUERY = `
+query($login: String!, $from: DateTime!, $to: DateTime!) {
+  user(login: $login) {
+    contributionsCollection(from: $from, to: $to) {
+      totalCommitContributions
+      commitContributionsByRepository(maxRepositories: 100) {
+        contributions { totalCount }
+        repository {
+          nameWithOwner isPrivate isFork stargazerCount owner { login __typename }
+          languages(first: 100, orderBy: { field: SIZE, direction: DESC }) {
+            pageInfo { hasNextPage }
+            edges { size node { name color } }
+          }
+        }
+      }
+    }
+  }
+}`;
 
 async function update() {
   if (!process.env.PROFILE_TOKEN || !process.env.PROFILE_LANGUAGE_EXCLUSIONS) {
@@ -25,11 +45,11 @@ async function update() {
     }
     const window = data.user?.contributionsCollection;
     if (window) {
-      const rows = window.commitContributionsByRepository;
-      const count = rows.reduce((sum, row) => sum + row.contributions.totalCount, 0);
-      if (rows.length >= 100 || count !== window.totalCommitContributions) {
-        throw new Error('The contribution query is incomplete. Published cards were not changed.');
-      }
+      const rows = await completeCommitRows(window, variables, async range => {
+        const split = await query(COMMIT_QUERY, { login: variables.login, ...range });
+        return split.user.contributionsCollection;
+      });
+      window.commitContributionsByRepository = rows;
       if (rows.some(row => row.repository?.languages.pageInfo.hasNextPage)) {
         throw new Error('A repository language query is incomplete. Published cards were not changed.');
       }
