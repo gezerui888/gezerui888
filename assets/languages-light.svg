@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="195" viewBox="0 0 400 195" fill="none" role="img" aria-labelledby="title desc">
 <title id="title">Most used languages</title>
-<desc id="desc">Python 34.9%, Go 27.6%, TypeScript 9.3%, HTML 5.9%, Solidity 4.7%, Other 17.7%</desc>
+<desc id="desc">Python 35.0%, Go 27.5%, TypeScript 9.3%, HTML 5.9%, Solidity 4.7%, Other 17.7%</desc>
 <style>
   text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; fill: #1f2328; }
   .label { font-size: 14px; }
@@ -22,9 +22,9 @@
 <rect x="0.5" y="0.5" width="399" height="194" rx="6" fill="none" stroke="none"/>
 <text x="20" y="28" class="col">MOST USED LANGUAGES</text>
 <mask id="bar"><rect class="grow" x="20" y="48" width="360" height="10" rx="5" fill="#fff"/></mask>
-<g mask="url(#bar)"><rect x="20.00" y="48" width="122.06" height="10" fill="#3572A5"/><rect x="144.06" y="48" width="96.45" height="10" fill="#00ADD8"/><rect x="242.51" y="48" width="32.40" height="10" fill="#3178c6"/><rect x="276.91" y="48" width="20.54" height="10" fill="#e34c26"/><rect x="299.45" y="48" width="16.43" height="10" fill="#AA6746"/><rect x="317.88" y="48" width="62.12" height="10" fill="#8c959f"/></g>
-<g transform="translate(20 84)"><g class="fade" style="animation-delay: 200ms"><circle cx="5" cy="6" r="5" fill="#3572A5"/><text x="16" y="11" class="label">Python <tspan class="secondary">34.9%</tspan></text></g></g>
-<g transform="translate(200 84)"><g class="fade" style="animation-delay: 270ms"><circle cx="5" cy="6" r="5" fill="#00ADD8"/><text x="16" y="11" class="label">Go <tspan class="secondary">27.6%</tspan></text></g></g>
+<g mask="url(#bar)"><rect x="20.00" y="48" width="122.34" height="10" fill="#3572A5"/><rect x="144.34" y="48" width="96.27" height="10" fill="#00ADD8"/><rect x="242.61" y="48" width="32.43" height="10" fill="#3178c6"/><rect x="277.04" y="48" width="20.50" height="10" fill="#e34c26"/><rect x="299.54" y="48" width="16.39" height="10" fill="#AA6746"/><rect x="317.93" y="48" width="62.07" height="10" fill="#8c959f"/></g>
+<g transform="translate(20 84)"><g class="fade" style="animation-delay: 200ms"><circle cx="5" cy="6" r="5" fill="#3572A5"/><text x="16" y="11" class="label">Python <tspan class="secondary">35.0%</tspan></text></g></g>
+<g transform="translate(200 84)"><g class="fade" style="animation-delay: 270ms"><circle cx="5" cy="6" r="5" fill="#00ADD8"/><text x="16" y="11" class="label">Go <tspan class="secondary">27.5%</tspan></text></g></g>
 <g transform="translate(20 116)"><g class="fade" style="animation-delay: 340ms"><circle cx="5" cy="6" r="5" fill="#3178c6"/><text x="16" y="11" class="label">TypeScript <tspan class="secondary">9.3%</tspan></text></g></g>
 <g transform="translate(200 116)"><g class="fade" style="animation-delay: 410ms"><circle cx="5" cy="6" r="5" fill="#e34c26"/><text x="16" y="11" class="label">HTML <tspan class="secondary">5.9%</tspan></text></g></g>
 <g transform="translate(20 148)"><g class="fade" style="animation-delay: 480ms"><circle cx="5" cy="6" r="5" fill="#AA6746"/><text x="16" y="11" class="label">Solidity <tspan class="secondary">4.7%</tspan></text></g></g>
