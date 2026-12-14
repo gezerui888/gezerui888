@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="195" viewBox="0 0 400 195" fill="none" role="img" aria-labelledby="title desc">
 <title id="title">Most used languages</title>
-<desc id="desc">Python 35.8%, Go 27.0%, TypeScript 9.1%, HTML 5.7%, Solidity 4.6%, Other 17.9%</desc>
+<desc id="desc">Python 35.8%, Go 26.9%, TypeScript 9.1%, HTML 5.7%, Solidity 4.5%, Other 18.0%</desc>
 <style>
   text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; fill: #1f2328; }
   .label { font-size: 14px; }
@@ -22,11 +22,11 @@
 <rect x="0.5" y="0.5" width="399" height="194" rx="6" fill="none" stroke="none"/>
 <text x="20" y="28" class="col">MOST USED LANGUAGES</text>
 <mask id="bar"><rect class="grow" x="20" y="48" width="360" height="10" rx="5" fill="#fff"/></mask>
-<g mask="url(#bar)"><rect x="20.00" y="48" width="125.17" height="10" fill="#3572A5"/><rect x="147.17" y="48" width="94.36" height="10" fill="#00ADD8"/><rect x="243.53" y="48" width="31.84" height="10" fill="#3178c6"/><rect x="277.37" y="48" width="20.06" height="10" fill="#e34c26"/><rect x="299.43" y="48" width="15.95" height="10" fill="#AA6746"/><rect x="317.38" y="48" width="62.62" height="10" fill="#8c959f"/></g>
+<g mask="url(#bar)"><rect x="20.00" y="48" width="125.29" height="10" fill="#3572A5"/><rect x="147.29" y="48" width="94.17" height="10" fill="#00ADD8"/><rect x="243.45" y="48" width="31.78" height="10" fill="#3178c6"/><rect x="277.23" y="48" width="20.03" height="10" fill="#e34c26"/><rect x="299.26" y="48" width="15.91" height="10" fill="#AA6746"/><rect x="317.17" y="48" width="62.83" height="10" fill="#8c959f"/></g>
 <g transform="translate(20 84)"><g class="fade" style="animation-delay: 200ms"><circle cx="5" cy="6" r="5" fill="#3572A5"/><text x="16" y="11" class="label">Python <tspan class="secondary">35.8%</tspan></text></g></g>
-<g transform="translate(200 84)"><g class="fade" style="animation-delay: 270ms"><circle cx="5" cy="6" r="5" fill="#00ADD8"/><text x="16" y="11" class="label">Go <tspan class="secondary">27.0%</tspan></text></g></g>
+<g transform="translate(200 84)"><g class="fade" style="animation-delay: 270ms"><circle cx="5" cy="6" r="5" fill="#00ADD8"/><text x="16" y="11" class="label">Go <tspan class="secondary">26.9%</tspan></text></g></g>
 <g transform="translate(20 116)"><g class="fade" style="animation-delay: 340ms"><circle cx="5" cy="6" r="5" fill="#3178c6"/><text x="16" y="11" class="label">TypeScript <tspan class="secondary">9.1%</tspan></text></g></g>
 <g transform="translate(200 116)"><g class="fade" style="animation-delay: 410ms"><circle cx="5" cy="6" r="5" fill="#e34c26"/><text x="16" y="11" class="label">HTML <tspan class="secondary">5.7%</tspan></text></g></g>
-<g transform="translate(20 148)"><g class="fade" style="animation-delay: 480ms"><circle cx="5" cy="6" r="5" fill="#AA6746"/><text x="16" y="11" class="label">Solidity <tspan class="secondary">4.6%</tspan></text></g></g>
-<g transform="translate(200 148)"><g class="fade" style="animation-delay: 550ms"><circle cx="5" cy="6" r="5" fill="#8c959f"/><text x="16" y="11" class="label">Other <tspan class="secondary">17.9%</tspan></text></g></g>
+<g transform="translate(20 148)"><g class="fade" style="animation-delay: 480ms"><circle cx="5" cy="6" r="5" fill="#AA6746"/><text x="16" y="11" class="label">Solidity <tspan class="secondary">4.5%</tspan></text></g></g>
+<g transform="translate(200 148)"><g class="fade" style="animation-delay: 550ms"><circle cx="5" cy="6" r="5" fill="#8c959f"/><text x="16" y="11" class="label">Other <tspan class="secondary">18.0%</tspan></text></g></g>
 </svg>
