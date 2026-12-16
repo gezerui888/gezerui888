@@ -22,7 +22,7 @@
 <rect x="0.5" y="0.5" width="399" height="194" rx="6" fill="none" stroke="none"/>
 <text x="20" y="28" class="col">MOST USED LANGUAGES</text>
 <mask id="bar"><rect class="grow" x="20" y="48" width="360" height="10" rx="5" fill="#fff"/></mask>
-<g mask="url(#bar)"><rect x="20.00" y="48" width="125.13" height="10" fill="#3572A5"/><rect x="147.13" y="48" width="94.12" height="10" fill="#00ADD8"/><rect x="243.25" y="48" width="31.83" height="10" fill="#3178c6"/><rect x="277.08" y="48" width="20.02" height="10" fill="#e34c26"/><rect x="299.10" y="48" width="15.91" height="10" fill="#AA6746"/><rect x="317.00" y="48" width="63.00" height="10" fill="#6e7681"/></g>
+<g mask="url(#bar)"><rect x="20.00" y="48" width="125.25" height="10" fill="#3572A5"/><rect x="147.25" y="48" width="94.07" height="10" fill="#00ADD8"/><rect x="243.32" y="48" width="31.81" height="10" fill="#3178c6"/><rect x="277.13" y="48" width="20.00" height="10" fill="#e34c26"/><rect x="299.14" y="48" width="15.90" height="10" fill="#AA6746"/><rect x="317.04" y="48" width="62.96" height="10" fill="#6e7681"/></g>
 <g transform="translate(20 84)"><g class="fade" style="animation-delay: 200ms"><circle cx="5" cy="6" r="5" fill="#3572A5"/><text x="16" y="11" class="label">Python <tspan class="secondary">35.8%</tspan></text></g></g>
 <g transform="translate(200 84)"><g class="fade" style="animation-delay: 270ms"><circle cx="5" cy="6" r="5" fill="#00ADD8"/><text x="16" y="11" class="label">Go <tspan class="secondary">26.9%</tspan></text></g></g>
 <g transform="translate(20 116)"><g class="fade" style="animation-delay: 340ms"><circle cx="5" cy="6" r="5" fill="#3178c6"/><text x="16" y="11" class="label">TypeScript <tspan class="secondary">9.1%</tspan></text></g></g>
